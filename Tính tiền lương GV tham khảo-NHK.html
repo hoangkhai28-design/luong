@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính Lương Tham Khảo Giáo Viên 2026</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            background-color: #fffaf0;
+            border: 2px solid #1f497d;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            color: #ff0000;
+            font-size: 20px;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .header p {
+            color: #1f497d;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 0;
+            line-height: 1.4;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            color: #1f497d;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        select, input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #1f497d;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background-color: #fff;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ff0000;
+        }
+        .btn-calc {
+            width: 100%;
+            background-color: #032b5e;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-calc:hover {
+            background-color: #1f497d;
+        }
+        .result-box {
+            border: 2px dashed #000;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #fffde8;
+        }
+        .result-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #333;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 4px;
+        }
+        .result-line:last-child {
+            border-bottom: none;
+        }
+        .bold-text {
+            font-weight: bold;
+        }
+        .text-blue {
+            color: #1f497d;
+        }
+        .text-red {
+            color: #ff0000;
+        }
+        .total-gop {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+        .thuc-nhan-row {
+            border-top: 2px solid #ff0000;
+            margin-top: 10px;
+            padding-top: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Tính Lương Tham Khảo</h1>
+        <p>(NỘI DUNG THẦY NGUYỄN HOÀNG KHẢI SƯU TẦM CHỈNH SỬA)</p>
+    </div>
+
+    <div class="form-group">
+        <label for="luongCoSo">Lương cơ sở (VNĐ) - *Chọn hoặc tự gõ số mới*</label>
+        <input type="number" id="luongCoSo" value="2530000" list="goyLuongCoSo">
+        <datalist id="goyLuongCoSo">
+            <option value="2530000">Mức mới áp dụng từ 01/07/2026</option>
+            <option value="2340000">Mức cũ trước 01/07/2026</option>
+        </datalist>
+    </div>
+
+    <div class="form-group">
+        <label for="bằng số %">Chọn nhanh PC Ưu đãi:XX%</label>
+        <select id="bằng số %" onchange="updatePhuCapUuDai()">
+            <option value="100">(100%)</option>
+            <option value="90">(90%)</option>
+            <option value="85">(85%)</option>
+            <option value="80">(80%)</option>
+            <option value="75">(75%)</option>
+            <option value="70">(70%)</option>
+            <option value="65">(65%)</option>
+            <option value="60">(60%)</option>
+            <option value="55">(55%)</option>
+            <option value="50">(50%)</option>
+	    <option value="45">(45%)</option>
+            <option value="40">(40%)</option>
+            <option value="35">(35%)</option>
+	    <option value="30">(30%)</option>
+	    <option value="25">(25%)</option>
+            <option value="20" selected>(20%)</option>
+        </select>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="heSoLuong">Hệ số lương</label>
+            <input type="number" id="heSoLuong" value="2.34" step="0.01">
+        </div>
+        <div class="form-group">
+            <label for="pcUuDai">PC Ưu đãi (%) - *Có thể nhập số*</label>
+            <input type="number" id="pcUuDai" value="20" list="goyUuDai">
+            <datalist id="goyUuDai">
+                <option value="100">Mức tối đa (100%)</option>
+                <option value="70">Mức cao (70%)</option>
+                <option value="45">Mầm non cũ (45%)</option>
+                <option value="35">Tiểu học/THCS (35%)</option>
+                <option value="30">THPT (30%)</option>
+                <option value="20">Mức tự nhập (20%)</option>
+            </datalist>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="pcChucVu">PC Chức vụ (Hệ số)</label>
+            <input type="number" id="pcChucVu" value="0.0" step="0.01">
+        </div>
+        <div class="form-group">
+            <label for="pcKhuVuc">PC Khu vực (Hệ số)</label>
+            <input type="number" id="pcKhuVuc" value="0.0" step="0.01">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-row" style="width: 100%; gap: 15px;">
+            <div class="form-group">
+                <label for="pcThamNien">PC Thâm niên (%)</label>
+                <input type="number" id="pcThamNien" value="5">
+            </div>
+            <div class="form-group">
+                <label for="pcVuotKhung">PC Vượt khung (%)</label>
+                <input type="number" id="pcVuotKhung" value="0">
+            </div>
+        </div>
+    </div>
+
+    <button class="btn-calc" onclick="tinhLuong()">Tính Lương</button>
+
+    <div class="result-box">
+        <div class="result-line">
+            <span>Lương chính:</span>
+            <span id="lblLuongChinh" class="bold-text">0 đ</span>
+        </div>
+        <div class="result-line">
+            <span>Phụ cấp ưu đãi:</span>
+            <span id="lblPcUuDai" class="bold-text">0 đ</span>
+        </div>
+        <div class="result-line">
+            <span>Phụ cấp chức vụ:</span>
+            <span id="lblPcChucVu" class="bold-text">0 đ</span>
+        </div>
+        <div class="result-line">
+            <span>Phụ cấp thâm niên:</span>
+            <span id="lblPcThamNien" class="bold-text">0 đ</span>
+        </div>
+        <div class="result-line">
+            <span>Phụ cấp vượt khung:</span>
+            <span id="lblPcVuotKhung" class="bold-text">0 đ</span>
+        </div>
+        <div class="result-line">
+            <span>Phụ cấp khu vực:</span>
+            <span id="lblPcKhuVuc" class="bold-text">0 đ</span>
+        </div>
+        <div class="result-line bold-text total-gop">
+            <span>TỔNG LƯƠNG GỘP:</span>
+            <span id="lblTongGop">0 đ</span>
+        </div>
+        <div class="result-line text-red">
+            <span>Trừ BHYT (1.5%):</span>
+            <span id="lblTruBHYT">-0 đ</span>
+        </div>
+        <div class="result-line text-red">
+            <span>Trừ BHXH, BHTN (9%):</span>
+            <span id="lblTruBHXH">-0 đ</span>
+        </div>
+        <div class="result-line bold-text text-red thuc-nhan-row">
+            <span>THỰC NHẬN:</span>
+            <span id="lblThucNhan">0 đ</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Sửa lại hàm để đồng bộ đúng ID "bằng số %" mới đặt của thầy
+    function updatePhuCapUuDai() {
+        var doiTuongPercent = document.getElementById("bằng số %").value;
+        document.getElementById("pcUuDai").value = doiTuongPercent;
+    }
+
+    function formatVND(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " đ";
+    }
+
+    function tinhLuong() {
+        var lcs = parseFloat(document.getElementById("luongCoSo").value) || 0;
+        var hsl = parseFloat(document.getElementById("heSoLuong").value) || 0;
+        var pccv = parseFloat(document.getElementById("pcChucVu").value) || 0;
+        var pckv = parseFloat(document.getElementById("pcKhuVuc").value) || 0;
+        var tl_ud = parseFloat(document.getElementById("pcUuDai").value) || 0;
+        var tl_tn = parseFloat(document.getElementById("pcThamNien").value) || 0;
+        var tl_vk = parseFloat(document.getElementById("pcVuotKhung").value) || 0;
+
+        var hs_vk = hsl * (tl_vk / 100);
+        var hs_tn = (hsl + pccv + hs_vk) * (tl_tn / 100);
+        var tong_hs_dong_bh = hsl + pccv + hs_tn + hs_vk;
+
+        var tien_luong_chinh = Math.round(hsl * lcs);
+        var tien_pc_chuc_vu = Math.round(pccv * lcs);
+        var tien_pc_vuot_khung = Math.round(hs_vk * lcs);
+        var tien_pc_tham_nien = Math.round(hs_tn * lcs);
+        var tien_pc_khu_vuc = Math.round(pckv * lcs);
+        var tien_pc_uu_dai = Math.round((hsl + pccv + hs_vk) * lcs * (tl_ud / 100));
+
+        var tong_luong_gop = tien_luong_chinh + tien_pc_chuc_vu + tien_pc_tham_nien + tien_pc_vuot_khung + tien_pc_khu_vuc + tien_pc_uu_dai;
+
+        var tien_tru_bhyt = Math.round(tong_hs_dong_bh * lcs * 0.015);
+        var tien_tru_bhxh = Math.round(tong_hs_dong_bh * lcs * 0.09);
+
+        var thuc_nhan = tong_luong_gop - tien_tru_bhyt - tien_tru_bhxh;
+
+        document.getElementById("lblLuongChinh").innerText = formatVND(tien_luong_chinh);
+        document.getElementById("lblPcUuDai").innerText = formatVND(tien_pc_uu_dai);
+        document.getElementById("lblPcChucVu").innerText = formatVND(tien_pc_chuc_vu);
+        document.getElementById("lblPcThamNien").innerText = formatVND(tien_pc_tham_nien);
+        document.getElementById("lblPcVuotKhung").innerText = formatVND(tien_pc_vuot_khung);
+        document.getElementById("lblPcKhuVuc").innerText = formatVND(tien_pc_khu_vuc);
+        document.getElementById("lblTongGop").innerText = formatVND(tong_luong_gop);
+        document.getElementById("lblTruBHYT").innerText = "-" + formatVND(tien_tru_bhyt);
+        document.getElementById("lblTruBHXH").innerText = "-" + formatVND(tien_tru_bhxh);
+        document.getElementById("lblThucNhan").innerText = formatVND(thuc_nhan);
+    }
+
+    window.onload = function() {
+        tinhLuong();
+    };
+</script>
+
+</body>
+</html>
